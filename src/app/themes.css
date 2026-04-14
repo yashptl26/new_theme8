@@ -1,0 +1,577 @@
+/* --- Theme Switcher Component Styles --- */
+.theme-switcher {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-color);
+  padding: 12px;
+  border-radius: 30px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 9999;
+  transition: all 0.3s ease;
+}
+
+.theme-switcher-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.theme-switcher-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.theme-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  background-color: var(--bg-muted);
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.theme-btn:hover {
+  background-color: var(--border-color);
+  color: var(--text-main);
+}
+
+.theme-btn.active {
+  background-color: var(--primary-color);
+  color: #fff;
+  border-color: var(--primary-color);
+  transform: scale(1.1);
+}
+.theme-1 .categories-page-wrapper .category-card{
+   border: 1px solid var(--border-color);
+}
+
+/* =========================================
+   THEME 2: WARM MINIMALISM (Earthy Luxury)
+   ========================================= */
+.theme-2 {
+  --primary-color: #2c2825; /* Dark espresso */
+  --secondary-color: #d4a373; /* Warm muted gold/terracotta */
+  --text-main: #3d3833;
+  --text-muted: #8c8278;
+  --bg-main: #fbf9f6; /* Premium cream/alabaster */
+  --bg-muted: #f3efe9; /* Soft taupe */
+  --bg-search: #ffffff;
+  --border-color: #e6e0d3;
+  --accent-red: #da5552;
+}
+
+ .theme-2 .pill-breadcrumb{
+  justify-content: center;
+ }
+
+/* Base body tone overriding */
+.theme-2 body,
+.theme-2 .category-section,
+.theme-2 .shop-wrapper, 
+.theme-2 .contact-wrapper, 
+.theme-2 .account-wrapper, 
+.theme-2 .track-order-wrapper,
+.theme-2 .categories-page-wrapper,
+.theme-2 .about-wrapper {
+  background-color: var(--bg-main);
+}
+
+/* Elegant softer shadows and borders */
+.theme-2 .header {
+  background-color: var(--bg-main);
+  border-bottom: 1px solid var(--border-color);
+}
+.theme-2 .top-bar {
+  background-color: #2c2825;
+  color: #e6e0d3;
+}
+.theme-2 .top-bar-item:hover, .theme-2 .top-bar-text {
+  color: #fbf9f6;
+}
+
+.theme-2 .nav-item {
+  color: var(--text-main);
+  font-weight: 400; /* Softer weight for elegance */
+}
+.theme-2 .logo-dot {
+  color: var(--secondary-color);
+}
+
+/* Gently rounded, warm product cards */
+.theme-2 .product-image-container,
+.theme-2 .shop-product-img-wrapper {
+  background-color: #f0f0f0; /* Image background from SS */
+  border-radius: 0; 
+  order: 4; /* Below badges */
+  margin-bottom: 0px; 
+  margin-top: auto; /* Pushes image and button to bottom identically for all cards */
+}
+.theme-2 .shop-product-card,
+.theme-2 .shop-sidebar,
+.theme-2 .contact-form-panel,
+.theme-2 .account-nav,
+.theme-2 .account-content,
+.theme-2 .track-order-card {
+  background-color: #ffffff; /* Contrast against cream bg */
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 20px rgba(44, 40, 37, 0.03); /* Extremely soft luxury shadow */
+  border-radius: 8px;
+}
+
+/* SS exact styling for Shop Product Card */
+/* Theme 2 Custom Oval Category Cards */
+.theme-2 .category-grid {
+  border: none;
+  background-color: transparent;
+  gap: 24px;   /* Add spacing between cards */
+}
+.theme-2 .category-grid-wrap{
+    border: 0;
+    gap: 30px;
+}
+
+.theme-2 .category-card {
+  border: none !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  padding: 0; /* Remove padding */
+  align-items: center;
+}
+
+.theme-2 .category-card-img-container {
+  order: 1;
+  width: 100%;
+  aspect-ratio: 1 / 1.5; /* Tall ellipse */
+  border-radius: 999px; /* Perfect pill/oval */
+  margin-bottom: 20px;
+}
+
+.theme-2 .category-card-label {
+  order: 2;
+  font-family: "Georgia", serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: #2c2825; /* Espresso brown */
+  margin-bottom: 0;
+}
+
+.theme-2 .shop-product-card {
+  background-color: #ffffff;
+  border: 1px solid #e1e4e8;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 12px;
+  height: 100%;
+}
+
+.theme-2 .shop-product-name {
+  color: #111b2b;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 2px;
+  white-space: normal;
+  -webkit-line-clamp: 1; /* Allowing 2 lines as per SS */
+  order: 1;
+}
+
+.theme-2 .shop-product-price-container {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 8px;
+  order: 2;
+}
+
+.theme-2 .shop-product-price {
+  color: #8b9aab;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.theme-2 .shop-product-price-old {
+  display: none;
+}
+
+.theme-2 .shop-product-sizes {
+  display: flex !important; /* Override the default hiding if any */
+  gap: 8px;
+  margin-bottom: 12px;
+  order: 3;
+}
+
+.theme-2 .shop-product-size-badge {
+  border-radius: 0;
+  border: 1px solid #e1e4e8;
+  color: #111b2b;
+  font-weight: 600;
+  font-size: 10px;
+  padding: 4px 6px;
+}
+
+.theme-2 .shop-product-wishlist-btn {
+  display: none; /* Hide wishlist to match SS precisely */
+}
+
+/* Refined buttons */
+.theme-2 .product-add-to-cart,
+.theme-2 .contact-submit-btn,
+.theme-2 .account-submit-btn,
+.theme-2 .track-order-submit-btn {
+  background-color: var(--primary-color);
+  border-radius: 6px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.theme-2 .shop-product-add-btn {
+  background-color: #111b2b;
+  border-radius: 0;
+  color: #ffffff;
+  font-weight: 600;
+  text-transform: none;
+  font-size: 14px;
+  padding: 14px;
+  margin-top: 12px;
+  order: 5;
+}
+
+/* Hero & Collections */
+.theme-2 .hero-banner-inner {
+  border-radius: 12px;
+}
+.theme-2 .hero-bg-image {
+  /* Give images a very subtle warm cast via overlay adjustment if needed, but keeping it standard is clean too */
+  filter: sepia(0.1) contrast(1.05); /* very subtle warmth */
+}
+.theme-2 .collection-banner {
+  background-color: var(--bg-muted);
+}
+.theme-2 .collection-text-side {
+  background-color: var(--bg-muted);
+}
+.theme-2 .collection-title {
+  color: var(--primary-color);
+}
+.theme-2 .collection-badge, 
+.theme-2 .hero-badge {
+  background-color: var(--secondary-color);
+  color: #fff;
+  border-radius: 4px;
+}
+.theme-2 .collection-btn {
+  background-color: var(--primary-color);
+  border-radius: 6px;
+}
+
+/* Footers */
+.theme-2 .site-footer {
+  background-color: #24211f; /* Even darker espresso */
+  color: #d5d0c8;
+}
+.theme-2 .footer-brand-col h3.footer-logo {
+  color: #fbf9f6;
+}
+.theme-2 .footer-social-icon {
+  background-color: #3d3833;
+}
+.theme-2 .footer-social-icon:hover {
+  background-color: var(--secondary-color);
+  color: #fff;
+}
+.theme-2 .about-hero {
+  background-color: #24211f;
+}
+
+.theme-2 .pill-crumb-current.active {
+  background-color: var(--secondary-color);
+  color: #fff;
+}
+
+/* Inputs */
+.theme-2 .form-input,
+.theme-2 .account-input,
+.theme-2 .contact-input,
+.theme-2 .contact-textarea {
+  background-color: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+.theme-2 .search-input {
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-color);
+}
+
+
+
+
+/* =========================================
+   THEME 3: DEEP PREMIUM (Midnight Elegance)
+   ========================================= */
+.theme-3 {
+  --primary-color: #ffffff; /* White text on dark */
+  --secondary-color: #cda434; /* Classy metallic gold */
+  --text-main: #f3f4f6; /* Very light cool grey */
+  --text-muted: #9ca3af;
+  --bg-main: #111827; /* Rich dark grey/blue (Slate 900) */
+  --bg-muted: #1f2937; /* Lighter slate (Slate 800) */
+  --bg-search: #1f2937;
+  --border-color: #374151; /* Subtle dark border */
+  --accent-red: #ef4444;
+}
+
+.theme-3 body,
+.theme-3 .category-section,
+.theme-3 .shop-wrapper, 
+.theme-3 .contact-wrapper, 
+.theme-3 .account-wrapper, 
+.theme-3 .track-order-wrapper,
+.theme-3 .categories-page-wrapper,
+.theme-3 .about-wrapper {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+}
+
+.theme-3 .header {
+  background-color: var(--bg-main);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.theme-3 .top-bar {
+  background-color: #030712; /* Nearly black */
+  color: #9ca3af;
+}
+
+.theme-3 .logo {
+  color: #ffffff;
+}
+
+.theme-3 .nav-item {
+  color: #d1d5db;
+}
+
+.theme-3 .nav-item:hover {
+  color: var(--secondary-color);
+}
+
+.theme-3 .product-section {
+  background-color: #0b0f19; /* Slightly darker alternative bg */
+}
+
+/* Cards & Elements in Dark Mode */
+.theme-3 .product-image-container,
+.theme-3 .shop-product-img-wrapper,
+.theme-3 .category-card-img-container {
+  background-color: var(--bg-muted);
+  border: 1px solid var(--border-color); /* Premium thin line */
+}
+
+.theme-3 .category-card,
+.theme-3 .shop-sidebar,
+.theme-3 .contact-form-panel,
+.theme-3 .account-nav,
+.theme-3 .account-content,
+.theme-3 .track-order-card {
+  background-color: var(--bg-muted);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.theme-3 .shop-product-card {
+  background-color: var(--bg-muted);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Beautiful gold accents */
+.theme-3 .product-info-price,
+.theme-3 .shop-product-price {
+  color: var(--secondary-color);
+}
+
+.theme-3 .shop-title,
+.theme-3 .about-story-title,
+.theme-3 .contact-info-title,
+.theme-3 .shop-filter-title,
+.theme-3 .account-title,
+.theme-3 .account-content-title,
+.theme-3 .account-address-title,
+.theme-3 .track-order-title,
+.theme-3 .contact-header-title,
+.theme-3 .category-section-title,
+.theme-3 .product-section-title,
+.theme-3 .categories-page-title {
+  color: #ffffff; 
+}
+
+.theme-3 .product-info-title,
+.theme-3 .shop-product-name {
+  color: #f3f4f6;
+}
+
+.theme-3 .shop-product-price-old {
+  color: #6b7280;
+}
+
+/* Reverting text colors for proper visibility over dark backgrounds */
+.theme-3 .shop-desc, 
+.theme-3 .about-hero-subtitle,
+.theme-3 .product-section-subtitle,
+.theme-3 .contact-header-desc,
+.theme-3 .form-label,
+.theme-3 .shop-filter-label,
+.theme-3 .shop-filter-text,
+.theme-3 .account-subtitle,
+.theme-3 .account-text-empty,
+.theme-3 .categories-page-desc {
+  color: #9ca3af;
+}
+
+/* Buttons */
+.theme-3 .product-add-to-cart,
+.theme-3 .shop-product-add-btn,
+.theme-3 .contact-submit-btn,
+.theme-3 .account-submit-btn,
+.theme-3 .track-order-submit-btn,
+.theme-3 .collection-btn {
+  background-color: #ffffff;
+  color: #030712; /* Black bold text on white premium button */
+  border-radius: 4px; /* Sleeker, slight curve */
+}
+.theme-3 .product-add-to-cart:hover,
+.theme-3 .shop-product-add-btn:hover {
+  background-color: var(--secondary-color);
+  color: #ffffff;
+}
+
+/* Badges */
+.theme-3 .collection-badge, 
+.theme-3 .hero-badge,
+.theme-3 .product-badge-new {
+  background-color: var(--secondary-color);
+  color: #030712;
+  font-weight: 700;
+}
+
+/* Form Inputs */
+.theme-3 .form-input,
+.theme-3 .account-input,
+.theme-3 .contact-input,
+.theme-3 .contact-textarea,
+.theme-3 .footer-subscribe-input,
+.theme-3 .search-input {
+  background-color: #111827;
+  border: 1px solid #374151;
+  color: #f3f4f6;
+}
+.theme-3 .search-input:focus,
+.theme-3 .form-input:focus,
+.theme-3 .account-input:focus,
+.theme-3 .contact-input:focus {
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 1px var(--secondary-color);
+}
+
+/* Footers and Dark Heros */
+.theme-3 .site-footer,
+.theme-3 .about-hero {
+  background-color: #030712;
+  border-top: 1px solid #1f2937;
+}
+
+.theme-3 .footer-social-icon {
+  background-color: #1f2937;
+}
+.theme-3 .footer-social-icon:hover {
+  background-color: var(--secondary-color);
+  color: #030712;
+}
+
+.theme-3 .collection-banner,
+.theme-3 .collection-text-side {
+  background-color: #0b0f19;
+}
+.theme-3 .collection-title {
+  color: #ffffff;
+}
+.theme-3 .collection-desc {
+  color: #9ca3af;
+}
+
+/* Pill breadcrumbs */
+.theme-3 .pill-crumb-link {
+  background-color: #1f2937;
+  color: #d1d5db;
+}
+
+.theme-3 .pill-crumb-link:hover {
+  background-color: #374151;
+  color: #ffffff;
+}
+
+.theme-3 .pill-crumb-current.active {
+  background-color: var(--secondary-color);
+  color: #030712;
+}
+
+.theme-3 .slider-btn {
+  color: #f3f4f6;
+  border-color: #374151;
+}
+
+.theme-3 .slider-btn:hover {
+  background-color: #374151;
+}
+
+.theme-3 .shop-product-size-badge {
+  color: #e5e7eb;
+  border-color: #374151;
+}
+.theme-3 .shop-product-size-badge:hover {
+  background-color: #374151;
+  color: #ffffff;
+}
+.theme-3 .shop-product-wishlist-btn {
+  background-color: rgba(31, 41, 55, 0.9);
+  color: #ffffff;
+}
+.theme-3 .shop-product-wishlist-btn:hover {
+  background-color: #ffffff;
+  color: #ef4444;
+}
+
+/* Theme Switcher adjustment for dark mode visibility */
+.theme-3 .theme-switcher-label {
+  color: #f3f4f6;
+}
+
+.theme-3 .theme-switcher {
+  background-color: #1f2937;
+  border-color: #374151;
+}
+
+.theme-3 .theme-btn {
+  background-color: #111827;
+  color: #d1d5db;
+  border-color: #374151;
+}
+
+.theme-3 .theme-btn:hover {
+  background-color: #374151;
+}
+
+.theme-3 .theme-btn.active {
+  background-color: var(--secondary-color);
+  color: #030712;
+  border-color: var(--secondary-color);
+}
