@@ -1,12 +1,21 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Search, User, Heart, ShoppingBag, Menu, X, ChevronDown, ChevronUp } from 'lucide-react';
 
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isCategoriesExpanded, setIsCategoriesExpanded] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const navItems = ['Home', 'Shop', 'Categories', 'About Us', 'Contact Us', 'Track Order'];
   
@@ -18,7 +27,8 @@ export default function Header() {
   ];
 
   return (
-    <header className="header">
+    <header className="">
+      <div className={`header ${isScrolled ? 'scrolled' : ''}`}>
       <div className="container flex items-center justify-between">
         
         <div className="flex items-center gap-4">
@@ -87,6 +97,8 @@ export default function Header() {
             </a>
           </div>
         </div>
+      </div>
+
       </div>
 
       {/* Mobile Drawer Overlay */}

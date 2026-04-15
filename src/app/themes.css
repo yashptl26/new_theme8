@@ -58,6 +58,101 @@
 }
 
 /* =========================================
+   THEME 1: GLASSMORPHISM HEADER
+   ========================================= */
+.theme-1 .header {
+  position: absolute;
+  top: 50px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  max-width: 1200px;
+  width: calc(100% - 40px);
+  backdrop-filter: blur(4px) saturate(160%);
+  -webkit-backdrop-filter: blur(4px) saturate(160%);
+  /* box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.2),
+    inset 0 1px rgba(255, 255, 255, 0.25); */
+  border-radius: 50px;
+  padding: 12px 0;
+  z-index: 1000;
+  transition: all 0.3s ease;
+   /* background: rgba(10, 10, 10, 0.65); */
+   background: #ffffff24;
+  backdrop-filter: blur(22px) saturate(180%);
+  border: 0;
+  transition: all ease-in-out 0.5s;
+}
+
+.theme-1 .header.scrolled {
+  position: fixed;
+  top: 15px;
+  background: #000000b5; /* Slightly darker/more prominent when floating */
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+.theme-1 .hero-banner-wrapper{
+    padding: 0
+}
+.theme-1 .mobile-menu-toggle svg path,
+.theme-1 .search-toggle-mobile.desktop-hidden svg{
+    stroke:#ffffff;
+}
+
+.theme-1 .search-btn svg {
+  stroke: #fff;
+}
+
+.theme-1  .hero-banner-inner{
+  border-radius: 0;   
+}
+.theme-1 .nav-list {
+    gap: 0px;
+}
+
+.theme-1 .header .logo,
+.theme-1 .header .action-btn {
+  color: #ffffff;
+}
+
+.theme-1 .header .logo-dot {
+  color: var(--secondary-color);
+}
+
+.theme-1 .header .nav-item {
+  color: rgba(255, 255, 255, 0.85);
+  padding-right: 24px;
+  border-radius: 20px;
+}
+
+/* .theme-1 .header .nav-item:hover {
+  color: #ffffff;
+} */
+
+.theme-1 .header .search-input {
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.theme-1 .header .search-input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.theme-1 .header .search-input:focus {
+  background-color: rgba(255, 255, 255, 0.25);
+  border-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(255,255,255,0.1);
+}
+
+.theme-1 main {
+  padding-top: 130px; 
+}
+
+.theme-1 .hero-banner-wrapper {
+  margin-top: -130px; 
+}
+
+/* =========================================
    THEME 2: WARM MINIMALISM (Earthy Luxury)
    ========================================= */
 .theme-2 {
