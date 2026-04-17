@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap');
 
 :root {
   --primary-color: #000000;
@@ -75,19 +76,39 @@ ul {
   font-size: 13px;
 }
 
-.top-bar-item {
+/* Top Bar */
+.top-bar {
+  background-color: #0c1a1e; /* Dark base color */
+  color: #d1d5db;
+  padding: 10px 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.top-bar-message {
+  opacity: 0.9;
+}
+
+.top-bar-links {
   display: flex;
   align-items: center;
-  gap: 6px;
-  transition: var(--transition);
+  gap: 12px;
 }
 
-.top-bar-item:hover {
+.top-bar-link {
+  color: #d1d5db;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.top-bar-link:hover {
   color: #ffffff;
 }
 
-.top-bar-text {
-  color: #ffffff;
+.top-bar-divider {
+  color: rgba(255, 255, 255, 0.1);
 }
 
 /* Header */
@@ -135,45 +156,8 @@ ul {
   color: var(--secondary-color);
 }
 
-/* Search Bar */
-.search-wrapper {
-  position: relative;
-  width: 200px;
-}
+/* Search bar styles moved to header-actions icon */
 
-.search-input {
-  width: 100%;
-  height: 44px;
-  background-color: var(--bg-search);
-  border: 1px solid transparent;
-  border-radius: 22px;
-  padding: 0 44px 0 20px;
-  font-size: 14px;
-  font-family: inherit;
-  transition: var(--transition);
-}
-
-.search-input:focus {
-  outline: none;
-  border-color: var(--secondary-color);
-  background-color: var(--bg-main);
-  box-shadow: 0 0 0 4px rgba(79, 209, 197, 0.1);
-}
-
-.search-input::placeholder {
-  color: #999;
-}
-
-.search-btn {
-  position: absolute;
-  right: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--text-main);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
 
 /* Header Icons */
 .header-actions {
@@ -311,6 +295,22 @@ ul {
     display: none !important;
   }
   
+  .header-actions {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    gap: 10px;
+  }
+
+  .header-right {
+    gap: 10px !important;
+  }
+
+  .action-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+  
   .desktop-nav {
     display: none;
   }
@@ -322,7 +322,7 @@ ul {
   }
   
   .container {
-    padding: 0 20px;
+    padding: 0 12px;
   }
 }
 
@@ -671,81 +671,126 @@ ul {
   border-color: var(--primary-color);
 }
 
-/* --- Theme 8: Collection Banner Styles --- */
-.collection-banner {
-  display: flex;
-  width: 100%;
-  min-height: 500px;
-  overflow: hidden;
-}
-.collection-text-side {
-  flex: 1 1 50%;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding: 60px;
-}
-.collection-text-content {
-  max-width: 500px;
-  width: 100%;
-  padding-right: 40px;
-}
-.collection-badge {
-  display: inline-block;
-  background-color: #0f172a;
-  color: #ffffff;
-  padding: 6px 16px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  margin-bottom: 24px;
-}
-.collection-title {
-  font-size: 42px;
-  font-weight: 700;
-  color: #0f172a;
-  line-height: 1.2;
-  margin-bottom: 20px;
-  letter-spacing: -1px;
-}
-.collection-desc {
-  font-size: 16px;
-  color: #64748b;
-  line-height: 1.6;
-  margin-bottom: 40px;
-  max-width: 420px;
-}
-.collection-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background-color: #0f172a;
-  color: #ffffff;
-  padding: 14px 28px;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: 600;
-  border: none;
-  cursor: pointer;
-  transition: background-color 0.2s;
-}
-.collection-btn:hover {
-  background-color: #1e293b;
-}
-.collection-image-side {
-  flex: 1 1 50%;
+/* --- Theme 8: Collection Banner — Editorial Glass Overlap --- */
+
+.cb-section {
   position: relative;
+  width: 100%;
+  height: min(600px, 80vh); /* Adaptive height */
+  overflow: hidden;
+  background: #0d0d0d;
 }
-.collection-img {
+
+/* ── IMAGE: Full bleach background ── */
+.cb-image-wrap {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
+  z-index: 1;
+}
+
+.cb-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 30%;
+  display: block;
+  transition: transform 1.2s cubic-bezier(0.2, 0, 0.2, 1);
 }
+
+.cb-section:hover .cb-image {
+  transform: scale(1.05);
+}
+
+/* ── GLASS CARD: Positioned top-left to overlap image ── */
+.cb-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+
+  /* Matches the wide-but-not-full-width card from reference */
+  width: clamp(320px, 42%, 600px);
+  height: 85%;
+
+  /* Premium Glassmorphism */
+  background: rgba(255, 255, 255, 0.08); /* Light tint */
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-top: none;
+  border-left: none;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* Text at bottom of card */
+
+  /* Alignment with container limits */
+  padding-left: max(40px, calc((100vw - 1300px) / 2 + 60px));
+  padding-right: 50px;
+  padding-bottom: 60px;
+  
+  box-shadow: 20px 0 50px rgba(0, 0, 0, 0.15);
+}
+
+.cb-title {
+  font-size: clamp(32px, 4vw, 54px);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  letter-spacing: -1.5px;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.cb-desc {
+  font-size: clamp(13px, 1vw, 15px);
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.7;
+  max-width: 380px;
+  font-weight: 500;
+}
+
+/* ── TABLET ───────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .cb-section {
+    height: 500px;
+  }
+  
+  .cb-card {
+    width: 55%;
+    height: 80%;
+    padding-left: 48px;
+    padding-bottom: 48px;
+  }
+}
+
+/* ── MOBILE ───────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .cb-section {
+    height: 420px;
+  }
+
+  .cb-card {
+    width: 90%;
+    height: 75%;
+    padding: 30px;
+    padding-bottom: 40px;
+    background: rgba(0, 0, 0, 0.3); /* Darker glass on mobile for text contrast */
+    backdrop-filter: blur(15px);
+    border-radius: 0 0 24px 0; /* Rounded corner on mob for softer look */
+  }
+
+  .cb-title {
+    font-size: 28px;
+    letter-spacing: -0.5px;
+  }
+
+  .cb-desc {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}
+
 
 /* --- Theme 8: Footer Styles --- */
 .site-footer {
@@ -1203,13 +1248,13 @@ ul {
 .shop-product-grid {
   flex: 1;
   display: grid;
-  grid-template-columns: 4fr 4fr 4fr 4fr;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
   gap: 30px;
   width: 100%;
 }
 
 .shop-layout .shop-product-grid{
- grid-template-columns: 3fr 3fr 3fr;
+ grid-template-columns: 1fr 1fr 1fr;
 }
 
 @media(max-width: 991){
@@ -1253,7 +1298,6 @@ ul {
 .shop-product-img-wrapper {
   order: 2;
   position: relative;
-  height: 250px;
   border-radius: 8px;
   margin-bottom: 16px;
   overflow: hidden;
@@ -1286,6 +1330,49 @@ ul {
   background-color: #ffffff;
   color: #ef4444;
   transform: scale(1.1);
+}
+
+.shop-product-actions-overlay {
+  display: none; /* Hidden by default, enabled by specific themes */
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 10px;
+  z-index: 10;
+  width: calc(100% - 40px);
+  justify-content: center;
+}
+
+.shop-action-btn {
+  background: #ffffff;
+  color: #000000;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 0;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.shop-action-add-to-cart {
+  flex: 1;
+  padding: 10px 20px;
+}
+
+.shop-action-view, .shop-action-wishlist {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.shop-action-btn:hover {
+  background: #000000;
+  color: #ffffff;
 }
 
 .shop-product-sizes {
@@ -1327,7 +1414,7 @@ ul {
   color: #000000;
 }
 .shop-product-price-old {
-  font-size: 16px;
+  font-size: 12px;
   color: #888888;
   text-decoration: line-through;
   font-weight: 400;
@@ -1829,7 +1916,7 @@ ul {
 
 .promo-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 24px;
 }
 
@@ -2100,64 +2187,108 @@ ul {
   }
 }
 
-/* --- Mobile Search Dropdown Styles --- */
-.mobile-search-dropdown {
-  display: none;
+/* --- Premium Search Overlay (Popup) --- */
+.search-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 3000;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.8, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
 }
 
-@media (max-width: 991px) {
-  .mobile-search-dropdown {
-    display: block;
-    position: relative;
-    top: auto;
-    width: 100%;
-    background-color: transparent;
-    border-bottom: none;
-    padding: 10px 0;
-    transform: none;
-    opacity: 1;
-    visibility: visible;
-    box-shadow: none;
-  }
-
-  .search-toggle-mobile {
-    display: none !important;
-  }
-
-  .mobile-search-input-wrapper {
-    position: relative;
-    width: 100%;
-    display: flex;
-    align-items: center;
-  }
-
-  .mobile-search-icon {
-    position: absolute;
-    left: 16px;
-    color: #999;
-  }
-
-  .mobile-search-input {
-    width: 100%;
-    height: 48px;
-    background-color: var(--bg-search);
-    border: 1px solid transparent;
-    border-radius: 24px;
-    padding: 0 20px 0 48px;
-    font-size: 15px;
-    font-family: inherit;
-    transition: var(--transition);
-  }
-
-  .mobile-search-input:focus {
-    outline: none;
-    border-color: var(--secondary-color);
-    background-color: var(--bg-main);
-    box-shadow: 0 0 0 4px rgba(79, 209, 197, 0.1);
-  }
+.search-overlay.open {
+  height: 100vh;
+  opacity: 1;
+  visibility: visible;
 }
 
-/* --- Product Detail Page Styles --- */
+.search-overlay-inner {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 2px solid #000;
+  padding-bottom: 12px;
+  transform: translateY(50px);
+  opacity: 0;
+  transition: all 0.6s cubic-bezier(0.2, 0, 0.2, 1) 0.2s;
+}
+
+.search-overlay.open .search-overlay-inner {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.search-overlay-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: clamp(24px, 5vw, 64px); /* Responsive large text */
+  font-weight: 700;
+  color: #000;
+  letter-spacing: -2px;
+  font-family: inherit;
+}
+
+.search-overlay-input::placeholder {
+  color: #eeeeee;
+}
+
+.search-overlay-icon {
+  color: #000;
+  opacity: 0.6;
+}
+
+.search-overlay-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #000;
+  padding: 10px;
+  transition: transform 0.4s ease;
+}
+.search-overlay-close:hover {
+  transform: rotate(90deg);
+}
+
+/* Mobile Search Overlay Response */
+@media (max-width: 768px) {
+  .search-overlay-inner {
+    gap: 10px;
+    padding-bottom: 8px;
+  }
+  
+  .search-overlay-icon {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .search-overlay-close {
+    padding: 5px;
+  }
+  
+  .search-overlay-close svg {
+    width: 24px;
+    height: 24px;
+  }
+  
+  .search-overlay-input {
+    letter-spacing: -1px;
+    font-size: 16px; /* Override clamp for better mobile fit if needed */
+  }
+}
 .pd-wrapper {
   background-color: #ffffff;
   padding: 40px 0 80px;
@@ -2194,72 +2325,34 @@ ul {
   align-items: flex-start;
 }
 
-.pd-gallery {
-  flex: 1 1 55%;
-  position: sticky;
-  top: 100px;
-  margin-bottom: 60px; /* Space for the overlapping thumbnails */
-  display: block; /* Removed flex since it's now absolute positioning inside */
+.pd-gallery-grid {
+  flex: 1 1 65%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px; /* Increased gap to match SS */
 }
 
-.pd-main-image-wrapper {
+.pd-gallery-item {
   width: 100%;
-  position: relative;
-  aspect-ratio: 4/4;
-  border-radius: 24px;
+  aspect-ratio: 4/3; /* Portrait look like in SS */
   overflow: hidden;
-  background-color: #f1f5f9;
+  border-radius: 10px;
+  background-color: #f8f8f8;
 }
 
-.pd-main-image {
+.pd-gallery-img {
   width: 100%;
-  height: 100%;
+  height: 400px;
+  display: block;
   object-fit: cover;
 }
 
-.pd-thumbnails {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  gap: 16px;
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 10;
-  bottom: 20px;
-  pointer-events: none; /* Let empty space pass clicks */
-}
-
-.pd-thumb-btn {
-  pointer-events: auto;
-  flex-shrink: 0;
-  width: 110px;
-  aspect-ratio: 1/1; /* Square looking */
-  border-radius: 20px;
-  overflow: hidden;
-  border: 6px solid #ffffff; /* Thick white border to cut into main image */
-  box-shadow: 0 8px 24px rgba(0,0,0,0.12); /* Nice drop shadow */
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  padding: 0;
-  cursor: pointer;
-  background-color: #ffffff;
-}
-
-.pd-thumb-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.pd-thumb-btn:hover {
-  transform: scale(1.05); /* Slight pop out on hover */
-}
-
-.pd-thumb-btn.active {
-  /* You can add an outline for active, but the reference image focuses on clean borders. Let's just slightly elevate the active one. */
-  transform: scale(1.08);
-  box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+@media (max-width: 991px) {
+  .pd-gallery-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2x2 showing on mobile too */
+    gap: 8px;
+    margin-bottom: 20px;
+  }
 }
 
 .pd-badge {

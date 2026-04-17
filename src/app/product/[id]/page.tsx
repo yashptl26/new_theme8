@@ -13,9 +13,10 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
 
   const images = [
     'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&q=80&w=1200',
-    'https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&q=80&w=1200',
-    'https://images.unsplash.com/photo-1520975954732-57dd22299614?auto=format&fit=crop&q=80&w=1200',
-    'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&q=80&w=1200'
+    'https://images.unsplash.com/photo-1576871337622-98d48d1cf531?auto=format&fit=crop&q=80&w=600',
+    'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&q=80&w=600',
+    'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&q=80&w=600',
+    'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&q=80&w=1200',
   ];
 
   const colors = ['White', 'Black', 'Blue'];
@@ -29,23 +30,13 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
 
         <div className="pd-layout">
           
-          {/* Image Gallery */}
-          <div className="pd-gallery">
-            <div className="pd-thumbnails">
-              {images.map((img, i) => (
-                <button 
-                  key={i} 
-                  className={`pd-thumb-btn ${activeImage === img ? 'active' : ''}`}
-                  onClick={() => setActiveImage(img)}
-                >
-                  <img src={img} alt={`Thumbnail ${i+1}`} className="pd-thumb-img" />
-                </button>
-              ))}
-            </div>
-            <div className="pd-main-image-wrapper">
-              <img src={activeImage} alt="Product Main" className="pd-main-image" />
-              <div className="pd-badge">NEW IN</div>
-            </div>
+          {/* Image Gallery - Refactored for Grid Layout */}
+          <div className="pd-gallery-grid">
+            {images.map((img, i) => (
+              <div key={i} className="pd-gallery-item">
+                <img src={img} alt={`Product View ${i+1}`} className="pd-gallery-img" />
+              </div>
+            ))}
           </div>
 
           {/* Product Info */}

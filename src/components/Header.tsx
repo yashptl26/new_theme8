@@ -28,6 +28,18 @@ export default function Header() {
 
   return (
     <header className="">
+      <div className="top-bar">
+        <div className="container flex justify-between items-center">
+          <div className="top-bar-message">
+            <span>Free Shipping on all orders over $99. Valid till 20th Oct.</span>
+          </div>
+          <div className="top-bar-links hidden-mobile">
+            <a href="/track-order" className="top-bar-link">Track Order</a>
+            <span className="top-bar-divider">|</span>
+            <a href="/contact-us" className="top-bar-link">Support</a>
+          </div>
+        </div>
+      </div>
       <div className={`header ${isScrolled ? 'scrolled' : ''}`}>
       <div className="container flex items-center justify-between">
         
@@ -64,32 +76,19 @@ export default function Header() {
 
         {/* Right Section */}
         <div className="flex items-center gap-6 header-right">
-          {/* Search */}
-          <div className="search-wrapper hidden-mobile">
-            <input 
-              type="text" 
-              placeholder="Search for products" 
-              className="search-input"
-            />
-            <button className="search-btn">
-              <Search size={18} strokeWidth={2} />
-            </button>
-          </div>
-
-          <button 
-            className="search-toggle-mobile desktop-hidden"
-            onClick={() => setIsSearchOpen(!isSearchOpen)}
-          >
-             {isSearchOpen ? <X size={22} strokeWidth={1.5} /> : <Search size={22} strokeWidth={1.5} />}
-          </button>
-
+          
           {/* Action Icons */}
           <div className="header-actions">
-            <a href="/my-account" className="action-btn hidden-mobile">
+            {/* Search Toggle (Desktop & Mobile) */}
+            <button 
+              className="action-btn"
+              onClick={() => setIsSearchOpen(!isSearchOpen)}
+            >
+              {isSearchOpen ? <X size={22} strokeWidth={1.5} /> : <Search size={22} strokeWidth={1.5} />}
+            </button>
+
+            <a href="/my-account" className="action-btn">
               <User size={22} strokeWidth={1.5} />
-            </a>
-            <a href="/wishlist" className="action-btn hidden-mobile">
-              <Heart size={22} strokeWidth={1.5} />
             </a>
             <a href="/cart" className="action-btn">
               <ShoppingBag size={22} strokeWidth={1.5} />
@@ -149,16 +148,20 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Mobile Search Dropdown */}
-      <div className={`mobile-search-dropdown ${isSearchOpen ? 'open' : ''}`}>
+      {/* Search Overlay (Popup) */}
+      <div className={`search-overlay ${isSearchOpen ? 'open' : ''}`}>
         <div className="container">
-          <div className="mobile-search-input-wrapper">
-            <Search size={20} className="mobile-search-icon" strokeWidth={1.5} />
+          <div className="search-overlay-inner">
+            <Search size={24} className="search-overlay-icon" strokeWidth={1.5} />
             <input 
               type="text" 
-              placeholder="Search for products..." 
-              className="mobile-search-input"
+              placeholder="Search for products, collections..." 
+              className="search-overlay-input"
+              autoFocus={isSearchOpen}
             />
+            <button className="search-overlay-close" onClick={() => setIsSearchOpen(false)}>
+               <X size={24} strokeWidth={1.5} />
+            </button>
           </div>
         </div>
       </div>

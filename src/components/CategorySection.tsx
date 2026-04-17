@@ -1,5 +1,5 @@
 "use client";
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 
  const categories = [
 { id: 1, title: 'Accessories', image: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
@@ -33,6 +33,20 @@ const CategorySection = () => {
   const [isDown, setIsDown] = useState(false);
   const [startX, setStartX] = useState(0);
   const [scrollLeft, setScrollLeft] = useState(0);
+  const [currentTheme, setCurrentTheme] = useState('theme-1');
+
+  useEffect(() => {
+    const handleThemeChange = () => {
+      const theme = localStorage.getItem('app-theme') || 'theme-1';
+      setCurrentTheme(theme);
+    };
+
+    handleThemeChange(); // Initial check
+    
+    // Check frequently since we don't have a central event system for theme changes
+    const interval = setInterval(handleThemeChange, 500);
+    return () => clearInterval(interval);
+  }, []);
 
   const handleMouseDown = (e: React.MouseEvent) => {
     if (!sliderRef.current) return;
@@ -53,25 +67,76 @@ const CategorySection = () => {
     if (!isDown || !sliderRef.current) return;
     e.preventDefault();
     const x = e.pageX - sliderRef.current.offsetLeft;
-    const walk = (x - startX) * 2; // scroll-fast multiplier
+    const walk = (x - startX) * 2; 
     sliderRef.current.scrollLeft = scrollLeft - walk;
   };
 
+  if (currentTheme === 'theme-3') {
+    return (
+      <section className="category-section">
+        <div className="">
+          <div className="category-section-header">
+            <div className="section-title-wrap">
+              <h2 className="category-section-title">Shop by Category</h2>
+              <p className="section-subtitle">Explore our diverse collections crafted for every occasion.</p>
+            </div>
+            <div className="slider-controls">
+              <button className="slider-btn" onClick={() => sliderRef.current?.scrollBy({ left: -300, behavior: 'smooth' })}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <button className="slider-btn" onClick={() => sliderRef.current?.scrollBy({ left: 300, behavior: 'smooth' })}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+  
+          <div 
+            className="category-slider-viewport"
+            ref={sliderRef}
+            onMouseDown={handleMouseDown}
+            onMouseLeave={handleMouseLeave}
+            onMouseUp={handleMouseUp}
+            onMouseMove={handleMouseMove}
+            style={{ cursor: isDown ? 'grabbing' : 'grab' }}
+          >
+            <div className="category-slider-track" style={{ pointerEvents: isDown ? 'none' : 'auto' }}>
+              {categories.map((cat) => (
+                <a href={`/shop?category=${cat.title}`} key={cat.id} className="category-card-premium">
+                  <div className="category-card-img-wrapper">
+                    <img 
+                      src={cat.image} 
+                      alt={cat.title} 
+                      className="category-card-img"
+                      draggable="false"
+                    />
+                    <div className="category-card-overlay" />
+                    <div className="category-card-content">
+                      <h3 className="category-card-title">{cat.title}</h3>
+                    </div>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  // Revert / Original Design for Theme 1 and 2
   return (
     <section className="category-section">
       <div className="container">
-        {/* Header / Title Area */}
         <div className="category-section-header">
           <div className="section-title-wrap">
             <h2 className="category-section-title">Browse Our Fashion Paradise!</h2>
-            <p className="section-subtitle" style={{ margin: 0 }}>Discover the curated collections that define modern luxury.</p>
+            <p className="section-subtitle">Discover the curated collections that define modern luxury.</p>
           </div>
           <a href="/categories" className="btn" style={{ padding: '10px 24px', backgroundColor: 'var(--primary-color)', color: 'white', textDecoration: 'none', borderRadius: '4px', fontWeight: 500, whiteSpace: 'nowrap' }}>
             View All Categories
           </a>
         </div>
 
-        {/* Rectangle Category Grid/Slider Row */}
         <div 
           className="category-grid"
           ref={sliderRef}
@@ -99,7 +164,6 @@ const CategorySection = () => {
             ))}
           </div>
         </div>
-
       </div>
     </section>
   );
